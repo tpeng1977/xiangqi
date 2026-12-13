@@ -43,6 +43,22 @@ probe.*
 inject*.cpp
 inject*.exe
 
+# ===== Android / Gradle =====
+.gradle/
+local.properties
+*.apk
+*.aab
+# 发布密钥与签名配置（不入库）
+keystore/
+*.jks
+*.keystore
+keystore.properties
+# Android 程序内置音效资源必须入库（覆盖上面的 *.wav 忽略）
+!**/src/main/res/raw/*.wav
+# 模拟器调试临时截图与 UI 转储
+android/tools/*.png
+android/tools/ui.xml
+
 # ===== 编辑器/IDE =====
 .vs/
 .vscode/

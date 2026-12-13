@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#B3261E</color>
+    <color name="primary_dark">#8C1D18</color>
+    <color name="board_bg">#EBD09A</color>
+    <color name="ink">#2B2B2B</color>
+    <color name="surface">#FFF8EE</color>
+    <color name="chip_bg">#F1E3C6</color>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">中国象棋</string>
+    <string name="mode_red">执红</string>
+    <string name="mode_black">执黑</string>
+    <string name="mode_2p">双人</string>
+    <string name="new_game">新对局</string>
+    <string name="undo">悔棋</string>
+    <string name="hint">提示</string>
+    <string name="endgame">残局</string>
+    <string name="endgame_title">经典残局（红先）</string>
+</resources>

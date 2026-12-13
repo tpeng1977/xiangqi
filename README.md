@@ -1,10 +1,11 @@
 # 中国象棋 Xiangqi
 
-一款使用 **C++17 + Win32 API + GDI+** 实现的中国象棋游戏，支持人机对弈与双人对弈，零第三方依赖，单文件可执行。
+一款中国象棋游戏，支持人机对弈与双人对弈，提供 **Windows（C++17 + Win32 + GDI+）** 与 **Android（Kotlin 原生）** 两个功能对等的客户端，规则引擎、评估与搜索口径保持一致。
 
-- **平台**：Windows（需系统自带 GDI+，无需安装任何运行库）
-- **语言/工具链**：C++17，MinGW-w64（g++）编译
-- **产物**：`xiangqi.exe`（GUI 程序）、`test.exe`（规则自检）、`bench.exe`（性能基准）、`soundtest.exe`（音效验证）、`endgame_check.exe`（残局自检）、`eg_solve.exe`（残局审计/连照杀求解/候选生成）、`eg_danger.exe`（惊险残局分析/生成）
+- **Windows 平台**：C++17，MinGW-w64（g++）编译，需系统自带 GDI+，无需安装任何运行库
+- **Android 平台**：Kotlin 1.9.24 + Gradle/AGP 8.5.2，minSdk 24，纯 JVM 引擎（无 NDK）
+- **Windows 产物**：`xiangqi.exe`（GUI 程序）、`test.exe`（规则自检）、`bench.exe`（性能基准）、`soundtest.exe`（音效验证）、`endgame_check.exe`（残局自检）、`eg_solve.exe`（残局审计/连照杀求解/候选生成）、`eg_danger.exe`（惊险残局分析/生成）
+- **Android 产物**：`android/app/build/outputs/apk/` 下的 debug / release APK（详见 [Docs/ANDROID.md](Docs/ANDROID.md)）
 
 ![界面预览](deliver_screen.png)
 
@@ -92,6 +93,22 @@ g++ -std=c++17 -O2 -static -static-libgcc -static-libstdc++ eg_danger.cpp -o eg_
 
 ---
 
+## Android 快速开始
+
+Android 工程位于 `android/`，需 Android SDK（platforms `android-34`、build-tools `34.0.0`）与 JDK 17。在 `android/` 目录下：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest   # JVM 单元测试（规则/AI/残局/悔棋）
+.\gradlew.bat :app:assembleDebug       # Debug APK
+.\gradlew.bat :app:assembleRelease     # 签名 Release APK
+```
+
+- 模式：执红（AI 执黑）/ 执黑（AI 执红）/ 双人；6 档棋力；提示、悔棋、14 局经典残局（含 4 局惊险局）。
+- Release 使用独立发布密钥（`keystore/` 与 `keystore.properties` 不入库）；缺失时回退 debug 签名，保证克隆后可构建。
+- 架构、签名、测试记录与素材生成脚本见 [Docs/ANDROID.md](Docs/ANDROID.md)。
+
+---
+
 ## 目录结构
 
 ```
@@ -116,13 +133,15 @@ xiangqi/
 ├── convert_wav.py   # WAV 标准化（→ 22050Hz 单声道 16bit PCM）
 ├── gen_jiang.py     # 音效素材生成脚本（WAV → sound_jiang.h C 数组，可复现）
 ├── Makefile         # 构建脚本（Windows / MinGW）
+├── android/         # Android（Kotlin）客户端工程，详见 Docs/ANDROID.md
 ├── .gitignore       # Git 忽略规则
 ├── README.md        # 本文档
 └── Docs/            # 完善的技术文档
     ├── DESIGN.md    # 设计文档（架构、规则、AI、GUI、音效）
     ├── USAGE.md     # 使用指南（玩法、操作、界面说明）
     ├── BUILD.md     # 构建与环境说明
-    └── TESTING.md   # 测试与验证（自检清单、性能、GUI 测试、修复记录）
+    ├── TESTING.md   # 测试与验证（自检清单、性能、GUI 测试、修复记录）
+    └── ANDROID.md   # Android 工程：技术栈、目录、构建、签名、测试记录
 ```
 
 > 编译产物（`*.exe`）、截图与临时文件均由 `.gitignore` 忽略，不在版本库内。
@@ -148,6 +167,7 @@ xiangqi/
 - [Docs/USAGE.md](Docs/USAGE.md) — 玩法、操作、界面与常见问题
 - [Docs/BUILD.md](Docs/BUILD.md) — 环境要求、Makefile 用法、手动编译
 - [Docs/TESTING.md](Docs/TESTING.md) — 测试清单、性能数据、已修复问题记录
+- [Docs/ANDROID.md](Docs/ANDROID.md) — Android 工程：技术栈、目录结构、构建、签名、测试记录
 
 ---
 
