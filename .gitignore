@@ -1,0 +1,59 @@
+# ===== 编译产物 =====
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+
+# ===== 构建目录 =====
+build/
+dist/
+
+# ===== 测试与运行输出 =====
+*.log
+test_result.txt
+bench_result.txt
+match_result.txt
+match*.txt
+click_debug.txt
+
+# ===== 截图/临时图片/音频 =====
+*.png
+*.jpg
+*.bmp
+*.wav
+# README 顶部引用的界面预览图保留入库
+!deliver_screen.png
+
+# ===== 诊断临时文件 =====
+*_diag*.txt
+*diag*.txt
+title_*.txt
+proc*.txt
+hex.txt
+run.txt
+st*.txt
+dllcheck*.txt
+gbuild.txt
+g3.txt
+
+# ===== 自动化测试临时工具 =====
+probe.*
+inject*.cpp
+inject*.exe
+
+# ===== 编辑器/IDE =====
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.ncb
+*.sdf
+*.ipch
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
